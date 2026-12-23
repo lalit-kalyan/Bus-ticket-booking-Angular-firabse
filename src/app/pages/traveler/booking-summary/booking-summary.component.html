@@ -1,0 +1,61 @@
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="max-w-3xl mx-auto px-4">
+
+        <h1 class="text-3xl font-bold mb-8 text-center">Booking Summary</h1>
+
+        <!-- Bus Details -->
+        <div class="bg-white rounded-2xl p-6 mb-6 shadow">
+            <h3 class="font-semibold text-xl mb-4">Journey Details</h3>
+
+            <div class="grid grid-cols-2 gap-y-4 text-sm">
+                <div><span class="text-gray-500">Bus:</span> <strong>{{ bookingData?.bus?.name }}</strong></div>
+                <div><span class="text-gray-500">Date:</span> <strong>{{ bookingData?.bus?.date | date }}</strong></div>
+                <div><span class="text-gray-500">From:</span> <strong>{{ bookingData?.bus?.from }}</strong></div>
+                <div><span class="text-gray-500">To:</span> <strong>{{ bookingData?.bus?.to }}</strong></div>
+                <div><span class="text-gray-500">Departure:</span> <strong>{{ bookingData?.bus?.departureTime
+                        }}</strong></div>
+                <div><span class="text-gray-500">Arrival:</span> <strong>{{ bookingData?.bus?.arrivalTime }}</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Passengers -->
+        <div class="bg-white rounded-2xl p-6 mb-6 shadow">
+            <h3 class="font-semibold text-xl mb-4">Passenger Details</h3>
+
+            <div class="space-y-4">
+                @for (passenger of bookingData?.passengers; track passenger.seatNumber) {
+                <div class="flex justify-between border-b pb-3 last:border-none last:pb-0">
+                    <div>
+                        <span class="font-bold text-red-600">Seat {{ passenger.seatNumber }}</span>
+                        <p class="font-medium">{{ passenger.name }}</p>
+                    </div>
+                    <div class="text-right text-sm">
+                        <p>{{ passenger.age }} yrs, {{ passenger.gender }}</p>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- Payment Summary -->
+        <div class="bg-white rounded-2xl p-6 shadow mb-8">
+            <h3 class="font-semibold text-xl mb-4">Payment Summary</h3>
+
+            <div class="flex justify-between text-lg">
+                <span>Total Amount</span>
+                <span class="font-bold text-red-600">₹{{ bookingData?.totalPrice }}</span>
+            </div>
+        </div>
+
+        <!-- Confirm Button -->
+        <div class="text-center">
+            <button (click)="confirmBooking()" [disabled]="isLoading"
+                class="bg-red-600 hover:bg-red-700 disabled:bg-gray-400 text-white px-16 py-4 rounded-2xl font-semibold text-lg transition-all">
+                {{ isLoading ? 'Confirming Booking...' : 'Confirm Booking' }}
+            </button>
+
+            <p class="text-xs text-gray-500 mt-3">By confirming, you agree to our terms & conditions</p>
+        </div>
+    </div>
+</div>

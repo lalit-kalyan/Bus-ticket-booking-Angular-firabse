@@ -1,0 +1,96 @@
+<div class="min-h-screen bg-gray-100 py-8">
+    <div class="max-w-4xl mx-auto px-4">
+
+        <!-- Bus Info Header -->
+        <div class="bg-white rounded-2xl p-6 mb-8 shadow">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold">{{ selectedBus?.name }}</h2>
+                    <p class="text-green-600 font-bold ">{{ selectedBus?.from }} → {{ selectedBus?.to }}</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-3xl font-bold text-red-600">₹{{ selectedBus?.price }}</p>
+                    <p class="text-sm text-gray-500">per seat</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seat Layout -->
+        <div class="bg-white rounded-3xl p-8 shadow-xl">
+            <div class="mb-6 text-center">
+                <p class="text-lg font-semibold">Select Your Seats</p>
+                <p class="text-sm text-gray-500">Click on available seats to select</p>
+            </div>
+
+            <!-- Driver Side -->
+            <div class="flex justify-end mb-4">
+                <div class="bg-gray-200 px-6 py-2 rounded-xl text-sm font-medium flex items-center gap-2">
+                    <i-lucide [name]="user" class="w-4 h-4"></i-lucide>
+                    <span>Driver</span>
+                </div>
+            </div>
+
+            <!-- Seats Grid -->
+            <div class="flex flex-col gap-3">
+                @for (row of seatLayout; track $index) {
+                <div class="flex justify-center gap-3 ">
+                    @for (seat of row; track $index) {
+                    @if (seat === 0) {
+                    <!-- Aisle Gap -->
+                    <div class="w-8"></div>
+                    } @else {
+                    <div (click)="toggleSeat(seat)"
+                        class="w-12 h-12 flex items-center justify-center rounded-xl text-sm font-semibold cursor-pointer transition-all border-2"
+                        [class.bg-red-600]="isSeatSelected(seat)" [class.text-white]="isSeatSelected(seat)"
+                        [class.border-red-600]="isSeatSelected(seat)" [class.bg-gray-400]="isSeatBooked(seat)"
+                        [class.text-white]="isSeatBooked(seat)" [class.cursor-not-allowed]="isSeatBooked(seat)"
+                        [class.border-gray-400]="isSeatBooked(seat)"
+                        [class.bg-white]="!isSeatSelected(seat) && !isSeatBooked(seat)"
+                        [class.border-gray-300]="!isSeatSelected(seat) && !isSeatBooked(seat)"
+                        [class.hover:bg-red-50]="!isSeatSelected(seat) && !isSeatBooked(seat)">
+                        {{ seat }}
+                    </div>
+                    }
+                    }
+                </div>
+                }
+            </div>
+
+            <!-- Legend -->
+            <div class="flex justify-center gap-6 mt-6 text-sm">
+                <div class="flex items-center gap-2">
+                    <div class="w-5 h-5 bg-white border border-gray-300 rounded"></div>
+                    <span>Available</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-5 h-5 bg-red-600 rounded"></div>
+                    <span>Selected</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-5 h-5 bg-gray-400 rounded"></div>
+                    <span>Already Booked</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary & Proceed Button -->
+        <div class="mt-8 bg-white rounded-2xl p-6 shadow flex justify-between items-center">
+            <div>
+                <p class="text-gray-500">Selected Seats</p>
+                <p class="text-2xl font-bold">
+                    {{ selectedSeats.length > 0 ? selectedSeats.join(', ') : 'None' }}
+                </p>
+            </div>
+
+            <div class="text-right">
+                <p class="text-gray-500">Total Amount</p>
+                <p class="text-4xl font-bold text-red-600">₹{{ getTotalPrice() }}</p>
+            </div>
+
+            <button (click)="proceedToBook()" [disabled]="selectedSeats.length === 0"
+                class="bg-red-600 disabled:bg-gray-400 text-white px-10 py-4 rounded-2xl font-semibold text-lg transition-all">
+                Proceed to Book
+            </button>
+        </div>
+    </div>
+</div>

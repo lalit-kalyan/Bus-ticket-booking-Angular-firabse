@@ -1,0 +1,50 @@
+<div class="max-w-6xl mx-auto px-4 py-8">
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-3xl font-bold">My Buses</h1>
+        <button routerLink="/add-bus" class="bg-red-600 text-white px-6 py-3 rounded-2xl flex items-center gap-2">
+            <i-lucide [name]="plus" class="w-5 h-5"></i-lucide>
+            Add New Bus
+        </button>
+    </div>
+
+    <div *ngIf="loading" class="text-center py-10">Loading your buses...</div>
+
+    <div *ngIf="!loading && buses.length === 0" class="text-center py-20 bg-white rounded-3xl">
+        <p class="text-xl text-gray-500">You haven't added any buses yet.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @for (bus of buses; track bus.id) {
+        <div class="bg-white rounded-2xl shadow p-6">
+            <div class="flex justify-between">
+                <div>
+                    <h3 class="font-bold text-xl">{{ bus.name }}</h3>
+                    <p class="text-gray-600">{{ bus.from }} → {{ bus.to }}</p>
+                </div>
+                <span class="px-3 py-1 text-xs rounded-full h-fit" [class.bg-red-100]="bus.type === 'AC'"
+                    [class.text-red-600]="bus.type === 'AC'">
+                    {{ bus.type }}
+                </span>
+            </div>
+
+            <div class="mt-4 text-sm space-y-1">
+                <p><strong>Date:</strong> {{ bus.date | date }}</p>
+                <p><strong>Departure:</strong> {{ bus.departureTime }}</p>
+                <p><strong>Price:</strong> ₹{{ bus.price }}</p>
+                <p><strong>Seats Left:</strong> {{ bus.seatsAvailable }}</p>
+            </div>
+
+            <div class="flex gap-3 mt-6">
+                <button (click)="editBus(bus)"
+                    class="flex-1 bg-blue-600 text-white py-2.5 rounded-xl font-medium hover:bg-blue-700">
+                    Edit
+                </button>
+                <button (click)="deleteBus(bus.id!)"
+                    class="flex-1 bg-red-600 text-white py-2.5 rounded-xl font-medium hover:bg-red-700">
+                    Delete
+                </button>
+            </div>
+        </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,87 @@
+<div class="min-h-screen bg-gray-50 py-10">
+    <div class="max-w-4xl mx-auto px-4">
+
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-red-600 rounded-2xl mb-4">
+                <i-lucide [name]="Headphones" class="w-9 h-9 text-white"></i-lucide>
+            </div>
+            <h1 class="text-4xl font-bold text-gray-900">Help Center</h1>
+            <p class="text-gray-500 mt-2 text-lg">We're here to help you with your journey</p>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <a routerLink="/my-bookings" class="bg-white rounded-2xl p-6 shadow hover:shadow-lg transition text-center">
+                <i-lucide name="ticket" class="w-10 h-10 text-red-600 mx-auto mb-3"></i-lucide>
+                <h3 class="font-semibold text-lg">My Bookings</h3>
+                <p class="text-sm text-gray-500 mt-1">View or manage your tickets</p>
+            </a>
+
+            <div class="bg-white rounded-2xl p-6 shadow hover:shadow-lg transition text-center">
+                <i-lucide name="phone" class="w-10 h-10 text-red-600 mx-auto mb-3"></i-lucide>
+                <h3 class="font-semibold text-lg">Call Support</h3>
+                <p class="text-sm text-gray-500 mt-1">1800-123-4567 (24x7)</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow hover:shadow-lg transition text-center">
+                <i-lucide name="mail" class="w-10 h-10 text-red-600 mx-auto mb-3"></i-lucide>
+                <h3 class="font-semibold text-lg">Email Us</h3>
+                <p class="text-sm text-gray-500 mt-1">support&#64;redbus.com</p>
+            </div>
+        </div>
+
+        <!-- FAQs -->
+        <div class="bg-white rounded-3xl shadow p-8">
+            <h2 class="text-2xl font-bold mb-6">Frequently Asked Questions</h2>
+
+            <div class="space-y-6">
+                <div>
+                    <h3 class="font-semibold text-lg">How do I book a bus ticket?</h3>
+                    <p class="text-gray-600 mt-1">Search for your route, select a bus, choose seats, fill passenger
+                        details, and confirm the booking.</p>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold text-lg">Can I cancel my booking?</h3>
+                    <p class="text-gray-600 mt-1">Yes, you can cancel from the "My Bookings" page. Refund amount depends
+                        on the cancellation policy of the operator.</p>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold text-lg">How do I check my ticket?</h3>
+                    <p class="text-gray-600 mt-1">Go to <a routerLink="/my-bookings"
+                            class="text-red-600 hover:underline">My Bookings</a> to see all your tickets.</p>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold text-lg">Is my payment secure?</h3>
+                    <p class="text-gray-600 mt-1">Yes, all payments are processed securely. We do not store your card
+                        details.</p>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold text-lg">I am a bus operator. How can I list my buses?</h3>
+                    <p class="text-gray-600 mt-1">Register as a Corporator and go to the Corporate Dashboard to add and
+                        manage your buses.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="mt-10 bg-red-50 rounded-3xl p-8 text-center">
+            <h2 class="text-2xl font-bold text-red-700">Still need help?</h2>
+            <p class="text-gray-600 mt-2">Our support team is available 24/7</p>
+            <div class="mt-6 flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="tel:18001234567"
+                    class="bg-red-600 text-white px-8 py-3 rounded-2xl font-semibold hover:bg-red-700">
+                    Call Now
+                </a>
+                <a href="mailto:support&#64;redbus.com"
+                    class="bg-white border border-red-600 text-red-600 px-8 py-3 rounded-2xl font-semibold hover:bg-red-50">
+                    Send Email
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

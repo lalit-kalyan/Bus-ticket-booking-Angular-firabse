@@ -1,0 +1,59 @@
+<div class="max-w-7xl mx-auto px-4 py-12">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-2">Buses from Major Cities</h2>
+    <p class="text-center text-gray-500 mb-10">Explore popular routes right now</p>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="text-center py-20">
+        <div class="inline-block animate-spin w-10 h-10 border-4 border-red-200 border-t-red-600 rounded-full"></div>
+        <p class="mt-4 text-gray-500">Loading buses...</p>
+    </div>
+
+    <!-- Cities Grid -->
+    <div *ngIf="!loading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        @for (city of popularCities; track city.code) {
+        <div
+            class="bg-white rounded-3xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-2xl transition-all duration-300">
+
+            <!-- City Header -->
+            <div class="bg-gradient-to-r from-red-600 to-red-700 text-white p-6 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div>
+                        <h3 class="text-2xl font-bold">{{ city.name }}</h3>
+                        <p class="text-red-100 text-sm">Buses from {{ city.name }}</p>
+                    </div>
+                </div>
+                <span class="bg-white/20 backdrop-blur px-4 py-1.5 rounded-full text-sm font-medium">
+                    {{ cityBuses[city.code].length || 0 }}
+                </span>
+            </div>
+
+            <!-- Bus List -->
+            <div class="p-5 max-h-[380px] overflow-y-auto">
+                @if (cityBuses[city.code].length) {
+                @for (bus of cityBuses[city.code]; track bus.id) {
+                <div (click)="viewBusDetails(bus)"
+                    class="flex justify-between items-center py-3.5 border-b border-gray-100 last:border-none hover:bg-red-50/50 rounded-xl px-3 transition cursor-pointer">
+
+                    <div class="flex-1 min-w-0">
+                        <p class="font-semibold text-gray-900 truncate">{{ bus.name }}</p>
+                        <p class="text-sm text-gray-500 mt-0.5">
+                            → {{ bus.to }} • {{ bus.departureTime }}
+                        </p>
+                    </div>
+
+                    <div class="text-right ml-4 shrink-0">
+                        <p class="font-bold text-red-600 text-lg">₹{{ bus.price }}</p>
+                        <p class="text-xs text-gray-400">{{ bus.type }}</p>
+                    </div>
+                </div>
+                }
+                } @else {
+                <div class="text-center py-12 text-gray-400">
+                    <p>No buses available right now</p>
+                </div>
+                }
+            </div>
+        </div>
+        }
+    </div>
+</div>

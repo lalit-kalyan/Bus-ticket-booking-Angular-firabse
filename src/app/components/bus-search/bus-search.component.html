@@ -1,0 +1,72 @@
+<!-- Hero Section -->
+<!-- make this sectionreponsive  and positon absolute top 10 right 10 -->
+
+<div class="text-center mb-12 absolute top-20 left-10">
+    <h1 class="text-3xl font-bold text-gray-500 mb-4">
+        Book Bus Tickets Easily
+    </h1>
+    <p class="text-xl text-gray-800">Find and book your next journey in seconds</p>
+</div>
+
+<div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-xl p-6 -mt-8 relative z-10">
+    <!-- Search Form -->
+    
+        <form [formGroup]="searchForm" (ngSubmit)="onSearch()" class="flex flex-col md:flex-row gap-4">
+
+            <!-- From -->
+            <div class="flex-1 min-w-[180px]">
+                <div
+                    class="flex items-center gap-3 px-4 py-4 border border-gray-200 rounded-2xl hover:border-gray-300 transition">
+
+                    <i-lucide [name]="busIcon" class=""></i-lucide>
+                    <div class="flex-1">
+                        <p class="text-xs text-gray-500 font-medium">From</p>
+                        <select formControlName="from" class="w-full bg-transparent font-semibold outline-none text-lg">
+                            <option value="">Select From</option>
+                            <option *ngFor="let city of cities" [value]="city.code">
+                                {{ city.name }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- To -->
+            <div class="flex-1 min-w-[180px]">
+                <div
+                    class="flex items-center gap-3 px-4 py-4 border border-gray-200 rounded-2xl hover:border-gray-300 transition">
+                    <i-lucide [name]="busIcon" class=""></i-lucide>
+                    <div class="flex-1">
+                        <p class="text-xs text-gray-500 font-medium">To</p>
+                        <select formControlName="to" class="w-full bg-transparent font-semibold outline-none text-lg">
+                            <option value="">Select To</option>
+                            <option *ngFor="let city of cities" [value]="city.code">
+                                {{ city.name }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Date of Journey -->
+            <div class="flex-1 min-w-[200px]">
+                <div
+                    class="flex items-center gap-3 px-4 py-4 border border-gray-200 rounded-2xl hover:border-red-300 focus-within:border-red-500 transition-all">
+                    <div class="flex-1">
+                        <p class="text-xs text-gray-500 font-medium">Date of Journey</p>
+                        <input type="date" formControlName="journeyDate" [min]="minDate"
+                            class="w-full bg-transparent font-semibold outline-none text-lg cursor-pointer">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Button -->
+            <div class="flex items-end">
+                <button type="submit"
+                    class="bg-red-600 hover:bg-red-700 text-white px-10 py-4 rounded-2xl font-semibold text-lg flex items-center gap-3 transition-all active:scale-95">
+                    <i-lucide [name]="searchIcon" class="w-6 h-6"></i-lucide>
+                    Search Buses
+                </button>
+            </div>
+        </form>
+</div>

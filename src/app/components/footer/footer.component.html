@@ -1,0 +1,73 @@
+<footer class="bg-gray-900 text-gray-300 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-y-10">
+
+            <!-- Brand -->
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class=" rounded-2xl flex items-center justify-center">
+                        <img src="assets/logo/o-logo.png" alt="redBus Logo" class="w-12 h-12" />
+                    </div>
+                    <span class="text-3xl font-bold text-orange-600">orangeBus</span>
+                </div>
+                <p class="text-sm text-gray-400 max-w-[220px]">
+                    India's largest online bus ticketing platform. Travel made easy.
+                </p>
+            </div>
+
+            <!-- For Travelers -->
+            <div>
+                <h4 class="font-semibold text-white mb-4">For Travelers</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a routerLink="/" class="hover:text-white">Home</a></li>
+                    <li><a routerLink="/my-bookings" class="hover:text-white">My Bookings</a></li>
+                    <li><a routerLink="/profile" class="hover:text-white">My Profile</a></li>
+                    <li><a href="#" class="hover:text-white">Track Bus</a></li>
+                </ul>
+            </div>
+
+            <!-- For Bus Operators -->
+            <div>
+                <h4 class="font-semibold text-white mb-4">For Bus Operators</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a routerLink="/corporate-dashboard" class="hover:text-white">Dashboard</a></li>
+                    <li><a routerLink="/add-bus" class="hover:text-white">Add New Bus</a></li>
+                    <li><a href="#" class="hover:text-white">Manage Bookings</a></li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div>
+                <h4 class="font-semibold text-white mb-4">Support</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white">Help Center</a></li>
+                    <li><a href="#" class="hover:text-white">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-white">Terms & Conditions</a></li>
+                    <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                </ul>
+
+                <!-- Social Icons -->
+                <div class="flex gap-4 mt-6">
+                    <a href="#" class="hover:text-white transition">
+                        <i-lucide [name]="Facebook" class="w-5 h-5"></i-lucide>
+                    </a>
+                    <a href="#" class="hover:text-white transition">
+                        <i-lucide [name]="Twitter" class="w-5 h-5"></i-lucide>
+                    </a>
+                    <a href="#" class="hover:text-white transition">
+                        <i-lucide [name]="Instagram" class="w-5 h-5"></i-lucide>
+                    </a>
+                    <a href="#" class="hover:text-white transition">
+                        <i-lucide [name]="Linkedin" class="w-5 h-5"></i-lucide>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-gray-700 mt-12 pt-6 text-center text-sm text-gray-500">
+            © {{ currentYear }} redBus. All rights reserved. Made with ❤️ in India.
+        </div>
+    </div>
+</footer>

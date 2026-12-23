@@ -1,0 +1,58 @@
+<div class="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4">
+    <div class="max-w-md w-full">
+        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+            <!-- Header -->
+            <div class="bg-red-600 text-white p-8 text-center">
+                <h1 class="text-3xl font-semibold mb-2">Login</h1>
+                <h1 class="text-2xl font-bold">Welcome Back</h1>
+                <p class="text-red-100 mt-2">Sign in to your redBus account</p>
+            </div>
+
+            <div class="p-8">
+                <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="space-y-6">
+                    <!-- Email -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                        <input type="email" formControlName="email"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:ring-2 focus:ring-red-500 outline-none"
+                            placeholder="example@email.com" />
+                    </div>
+
+                    <!-- Password -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <div class="relative">
+                            <input [type]="showPassword ? 'text' : 'password'" formControlName="password"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-2xl focus:ring-2 focus:ring-red-500 outline-none pr-12"
+                                placeholder="Enter your password" />
+                            <button type="button" (click)="togglePassword()"
+                                class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700">
+                                <i-lucide [name]="passwordIcon" class="w-5 h-5"></i-lucide>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" [disabled]="isLoading || loginForm.invalid"
+                        class="w-full bg-red-600 hover:bg-red-700 disabled:bg-gray-400 text-white py-4 rounded-2xl font-semibold text-lg transition-all flex items-center justify-center gap-3">
+                        {{ isLoading ? "Signing In..." : "Sign In" }}
+                    </button>
+                </form>
+
+                <!-- Links -->
+                <div class="mt-6 text-center space-y-3">
+                    <p class="text-sm text-gray-500">
+                        Don't have an account?
+                        <a routerLink="/register" class="text-red-600 hover:underline font-medium cursor-pointer">
+                            Register Now
+                        </a>
+                    </p>
+
+                    <a href="#" class="text-sm text-red-600 hover:underline block">
+                        Forgot Password?
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

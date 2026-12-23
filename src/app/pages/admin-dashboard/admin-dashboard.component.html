@@ -1,0 +1,82 @@
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h1 class="text-3xl font-bold">Admin Panel</h1>
+            <p class="text-gray-500">Manage all buses</p>
+        </div>
+        <button (click)="loadAllBuses()"
+            class="bg-gray-700 text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-gray-800">
+            Refresh
+        </button>
+    </div>
+
+    <div *ngIf="loading" class="text-center py-20">
+        <p>Loading buses...</p>
+    </div>
+
+    <div *ngIf="!loading" class="bg-white rounded-2xl shadow overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead class="bg-gray-50 border-b">
+                    <tr>
+                        <th class="text-left px-6 py-4 font-semibold">Bus Name</th>
+                        <th class="text-left px-6 py-4 font-semibold">Route</th>
+                        <th class="text-left px-6 py-4 font-semibold">Date</th>
+                        <th class="text-left px-6 py-4 font-semibold">Time</th>
+                        <th class="text-left px-6 py-4 font-semibold">Price</th>
+                        <th class="text-left px-6 py-4 font-semibold">Type</th>
+                        <th class="text-right px-6 py-4 font-semibold">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y">
+                    @for (bus of buses; track bus.id) {
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 font-medium">{{ bus.name }}</td>
+                        <td class="px-6 py-4">{{ bus.from }} → {{ bus.to }}</td>
+
+                        <!-- Date (Editable) -->
+                        <td class="px-6 py-4">
+                            @if (editingBusId === bus.id) {
+                            <div class="flex items-center gap-2">
+                                <input type="date" [(ngModel)]="editDate" class="border rounded-lg px-3 py-1.5 text-sm">
+                                <button (click)="saveDate(bus)" class="text-green-600 hover:text-green-700">
+                                    <i-lucide [name]="Check" class="w-5 h-5"></i-lucide>
+                                </button>
+                                <button (click)="cancelEdit()" class="text-gray-500 hover:text-gray-700">
+                                    <i-lucide [name]="X" class="w-5 h-5"></i-lucide>
+                                </button>
+                            </div>
+                            } @else {
+                            <div class="flex items-center gap-2">
+                                <span>{{ bus.date | date:'mediumDate' }}</span>
+                                <button (click)="startEditDate(bus)" class="text-blue-600 hover:text-blue-700">
+                                    <i-lucide [name]="Pencil" class="w-4 h-4"></i-lucide>
+                                </button>
+                            </div>
+                            }
+                        </td>
+
+                        <td class="px-6 py-4">{{ bus.departureTime }}</td>
+                        <td class="px-6 py-4 font-medium">₹{{ bus.price }}</td>
+                        <td class="px-6 py-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-medium bg-gray-100">
+                                {{ bus.type }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <button (click)="deleteBus(bus)"
+                                class="text-red-600 hover:text-red-700 text-sm font-medium">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div *ngIf="buses.length === 0" class="text-center py-16 text-gray-400">
+            No buses found
+        </div>
+    </div>
+</div>

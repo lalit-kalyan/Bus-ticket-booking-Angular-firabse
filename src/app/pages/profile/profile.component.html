@@ -1,0 +1,79 @@
+<div class="max-w-2xl mx-auto px-4 py-10">
+    <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-red-600 to-red-700 text-white p-8">
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center">
+                    <i-lucide [name]="userIcon" class="w-9 h-9"></i-lucide>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-bold">My Profile</h1>
+                    <p class="text-red-100">Manage your account details</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-8" *ngIf="!loading; else loadingTemplate">
+
+            <!-- Profile Info -->
+            <div class="space-y-6">
+
+                <div class="flex justify-between items-center border-b pb-4">
+                    <div>
+                        <p class="text-sm text-gray-500">Full Name</p>
+                        <p class="text-xl font-semibold">{{ user?.name || 'Not Available' }}</p>
+                    </div>
+                    <i-lucide [name]="editIcon" class="w-5 h-5 text-gray-400 cursor-pointer hover:text-red-600"></i-lucide>
+                </div>
+
+                <div class="flex justify-between items-center border-b pb-4">
+                    <div>
+                        <p class="text-sm text-gray-500">Email Address</p>
+                        <p class="text-xl font-semibold">{{ user?.email }}</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center border-b pb-4">
+                    <div>
+                        <p class="text-sm text-gray-500">Mobile Number</p>
+                        <p class="text-xl font-semibold">{{ user?.mobile || 'Not Added' }}</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center border-b pb-4">
+                    <div>
+                        <p class="text-sm text-gray-500">Account Type</p>
+                        <span class="inline-block mt-1 px-4 py-1 rounded-full text-sm font-medium"
+                            [class.bg-blue-100]="user?.userType === 'traveler'"
+                            [class.text-blue-700]="user?.userType === 'traveler'"
+                            [class.bg-purple-100]="user?.userType === 'corporator'"
+                            [class.text-purple-700]="user?.userType === 'corporator'">
+                            {{ user?.userType | titlecase }}
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Actions -->
+            <div class="mt-8 flex gap-4">
+                <button routerLink="/my-bookings"
+                    class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 py-3 rounded-2xl font-medium">
+                    View My Bookings
+                </button>
+
+                <button class="flex-1 bg-red-600 hover:bg-red-700 text-white py-3 rounded-2xl font-medium">
+                    Edit Profile
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <ng-template #loadingTemplate>
+            <div class="p-8 text-center">
+                <p>Loading profile...</p>
+            </div>
+        </ng-template>
+    </div>
+</div>

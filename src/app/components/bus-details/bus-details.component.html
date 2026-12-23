@@ -1,0 +1,51 @@
+<div class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-3xl mx-auto px-4">
+
+    <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+      
+      <!-- Header -->
+      <div class="bg-red-600 text-white p-8">
+        <h1 class="text-3xl font-bold">{{ bus?.name }}</h1>
+        <p class="text-red-100 mt-1">{{ bus?.from }} → {{ bus?.to }}</p>
+      </div>
+
+      <div class="p-8">
+        <div class="grid grid-cols-2 gap-6 mb-8">
+          <div>
+            <p class="text-sm text-gray-500">Departure</p>
+            <p class="text-2xl font-bold">{{ bus?.departureTime }}</p>
+          </div>
+          <div>
+            <p class="text-sm text-gray-500">Arrival</p>
+            <p class="text-2xl font-bold">{{ bus?.arrivalTime }}</p>
+          </div>
+          <div>
+            <p class="text-sm text-gray-500">Date</p>
+            <p class="text-xl font-semibold">{{ bus?.date | date:'mediumDate' }}</p>
+          </div>
+          <div>
+            <p class="text-sm text-gray-500">Type</p>
+            <p class="text-xl font-semibold">{{ bus?.type }}</p>
+          </div>
+        </div>
+
+        <div class="border-t pt-6 flex justify-between items-center">
+          <div>
+            <p class="text-sm text-gray-500">Price per seat</p>
+            <p class="text-4xl font-bold text-red-600">₹{{ bus?.price }}</p>
+          </div>
+          <div class="text-right">
+            <p class="text-sm text-gray-500">Seats Available</p>
+            <p class="text-2xl font-bold">{{ bus?.seatsAvailable }}</p>
+          </div>
+        </div>
+
+        <button 
+          (click)="goToSeatSelection()"
+          class="w-full mt-8 bg-red-600 hover:bg-red-700 text-white py-4 rounded-2xl font-semibold text-lg">
+          Select Seats
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

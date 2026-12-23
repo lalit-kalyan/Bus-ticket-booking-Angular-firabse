@@ -1,0 +1,118 @@
+<div class=" bg-gray-50 py-8">
+    <div class="max-w-6xl mx-auto px-4">
+
+        <!-- Search Summary Bar -->
+        @if (searchCriteria) {
+        <div class="bg-white rounded-2xl p-6 mb-8 shadow-sm flex flex-wrap items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-500">Showing results for</p>
+                <p class="text-2xl font-semibold text-gray-800">
+                    {{ searchCriteria.from }} → {{ searchCriteria.to }}
+                </p>
+                <p class="text-gray-600">{{ searchCriteria.journeyDate }}</p>
+            </div>
+
+            <div class="text-right">
+                <p class="text-sm text-gray-500">Total Buses Found</p>
+                <p class="text-4xl font-bold text-red-600">{{ buses.length }}</p>
+            </div>
+        </div>
+        }
+
+        <!-- Loading State -->
+        @if (loading) {
+        <div class="flex flex-col items-center justify-center py-32">
+            <div class="animate-spin w-12 h-12 border-4 border-red-200 border-t-red-600 rounded-full mb-6"></div>
+            <p class="text-lg text-gray-600">Finding best buses for you...</p>
+        </div>
+        }
+
+        <!-- No Results -->
+        @if (!loading && buses.length === 0) {
+
+        <div class="bg-white rounded-3xl  text-center">
+            <h3 class="text-2xl font-semibold text-gray-700 mb-2">Search Buses For Your Destination</h3>
+            <p class="text-gray-500 max-w-md mx-auto">
+                Sorry, no buses are available on this route for the selected date.
+            </p>
+        </div>
+        }
+
+        <!-- Bus List -->
+        <div class="space-y-6">
+            @for (bus of buses; track bus.id; let i = $index) {
+
+            <div class="group bg-white rounded-3xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-transparent hover:border-red-100"
+                [style.animation-delay.ms]="i * 100">
+
+                <div class="p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6">
+
+                    <!-- Left: Bus Details -->
+                    <div class="flex-1">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="font-bold text-2xl">{{ bus.name }}</span>
+                            <span class="px-4 py-1 text-xs font-semibold rounded-full"
+                                [class.bg-red-100]="bus.type === 'AC'" [class.text-red-600]="bus.type === 'AC'"
+                                [class.bg-blue-100]="bus.type === 'Non-AC'"
+                                [class.text-blue-600]="bus.type === 'Non-AC'"
+                                [class.bg-purple-100]="bus.type.includes('Sleeper')">
+                                {{ bus.type }}
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-8 text-lg">
+                            <!-- Departure -->
+                            <div>
+                                <p class="font-mono font-bold text-2xl">{{ bus.departureTime }}</p>
+                                <p class="text-sm text-gray-500">{{ bus.from }}</p>
+                            </div>
+
+                            <!-- Duration -->
+                            <div class="flex-1 flex flex-col items-center">
+                                <div class="w-full h-px bg-gray-300 relative">
+                                    <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 text-amber-500">
+                                        <i-lucide [name]="arrowRight" class="w-5 h-5"></i-lucide>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-gray-400 mt-1">Duration</p>
+                            </div>
+
+                            <!-- Arrival -->
+                            <div>
+                                <p class="font-mono font-bold text-2xl">{{ bus.arrivalTime }}</p>
+                                <p class="text-sm text-gray-500">{{ bus.to }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Price & Action -->
+                    <div class="text-right min-w-[160px] flex flex-col items-end">
+                        <div>
+                            <span class="text-4xl font-bold text-red-600">₹{{ bus.price }}</span>
+                            <span class="text-sm text-gray-500">/seat</span>
+                        </div>
+
+                        <p class="text-sm text-green-600 font-medium mt-1">
+                            {{ bus.seatsAvailable }} seats left
+                        </p>
+
+                        <button (click)="selectBus(bus)"
+                            class="mt-6 bg-red-600 hover:bg-red-700 text-white px-9 py-4 rounded-2xl font-semibold text-lg transition-all active:scale-95 shadow-lg shadow-red-200">
+                            Select Seats
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bottom Bar -->
+                <div class="bg-gray-50 px-8 py-3 text-xs text-gray-500 flex items-center justify-between border-t">
+                    <div class="flex items-center gap-5">
+                        <span>✔️ Live Tracking</span>
+                        <span>✔️ Cancellation Available</span>
+                    </div>
+                    <span class="text-red-500 font-medium">View Details →</span>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>

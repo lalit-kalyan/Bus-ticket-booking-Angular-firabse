@@ -1,0 +1,80 @@
+<div class="max-w-2xl mx-auto px-4 py-10">
+    <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+
+        <!-- Header -->
+        <div class="bg-blue-600 text-white p-8">
+            <h1 class="text-3xl font-bold">Edit Bus</h1>
+            <p class="text-blue-100">Update your bus details</p>
+        </div>
+
+        <div class="p-8">
+            <form [formGroup]="busForm" (ngSubmit)="updateBus()" class="space-y-6">
+
+                <!-- Bus Name -->
+                <div>
+                    <label class="block text-sm font-medium mb-1">Bus Name / Operator</label>
+                    <input type="text" formControlName="name" class="w-full border rounded-2xl px-4 py-3">
+                </div>
+
+                <!-- From & To -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-1">From</label>
+                        <input type="text" formControlName="from" class="w-full border rounded-2xl px-4 py-3">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">To</label>
+                        <input type="text" formControlName="to" class="w-full border rounded-2xl px-4 py-3">
+                    </div>
+                </div>
+
+                <!-- Date & Time -->
+                <div class="grid grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Date</label>
+                        <input type="date" formControlName="date" class="w-full border rounded-2xl px-4 py-3">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Departure</label>
+                        <input type="time" formControlName="departureTime" class="w-full border rounded-2xl px-4 py-3">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Arrival</label>
+                        <input type="time" formControlName="arrivalTime" class="w-full border rounded-2xl px-4 py-3">
+                    </div>
+                </div>
+
+                <!-- Price, Seats, Type -->
+                <div class="grid grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Price (₹)</label>
+                        <input type="number" formControlName="price" class="w-full border rounded-2xl px-4 py-3">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Seats Available</label>
+                        <input type="number" formControlName="seatsAvailable"
+                            class="w-full border rounded-2xl px-4 py-3">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Bus Type</label>
+                        <select formControlName="type" class="w-full border rounded-2xl px-4 py-3">
+                            <option *ngFor="let type of busTypes" [value]="type">{{ type }}</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex gap-4 pt-4">
+                    <button type="button" (click)="router.navigate(['/dashboard'])"
+                        class="flex-1 bg-gray-200 py-4 rounded-2xl font-semibold">
+                        Cancel
+                    </button>
+                    <button type="submit" [disabled]="isLoading || busForm.invalid"
+                        class="flex-1 bg-blue-600 text-white py-4 rounded-2xl font-semibold disabled:bg-gray-400">
+                        {{ isLoading ? 'Updating...' : 'Update Bus' }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
